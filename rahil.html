@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Azim Cafe — Menu</title>
+  <style>
+    :root{
+      --bg:#faf7f2;
+      --card:#ffffff;
+      --muted:#6b6b6b;
+      --primary:#2b8a7a;
+      --accent:#f6b042;
+      --glass: rgba(255,255,255,0.6);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; background: linear-gradient(180deg,#fff 0%,var(--bg) 100%);
+      color:#222; min-height:100vh; display:flex; flex-direction:column;}
+    header{display:flex; align-items:center; justify-content:space-between;
+      gap:1rem; padding:1rem 1.25rem; background:var(--card);
+      border-bottom:1px solid #eee; position:sticky; top:0; z-index:30;
+      box-shadow:0 1px 6px rgba(20,20,20,0.03);}
+    .brand{display:flex; align-items:center; gap:.75rem;}
+    .logo{width:48px; height:48px; border-radius:10px; background:linear-gradient(135deg,var(--primary),#47b89b);
+      display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;}
+    .cafe-name{font-size:1.15rem; font-weight:700;}
+    .tagline{font-size:.82rem; color:var(--muted);}
+    .container{display:grid; grid-template-columns: 1fr 380px; gap:1.25rem; padding:1.25rem;
+      max-width:1200px; margin:1rem auto; width:100%;}
+    .menu{display:grid; gap:1rem;}
+    .controls{display:flex; gap:.5rem; align-items:center; flex-wrap:wrap;}
+    .search{flex:1; min-width:160px;}
+    input[type=search]{width:100%; padding:.6rem .75rem; border-radius:10px; border:1px solid #e6e6e6;}
+    .grid{display:grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap:1rem;}
+    .item{background:var(--card); border-radius:12px; padding:10px; display:flex; gap:.75rem;
+      box-shadow:0 6px 18px rgba(34,34,34,0.04);}
+    .item img{width:84px; height:84px; border-radius:10px; object-fit:cover;}
+    .title{font-weight:700; margin-bottom:4px}
+    .desc{font-size:.86rem; color:var(--muted); margin-bottom:.5rem}
+    .row{display:flex; align-items:center; justify-content:space-between; gap:.5rem}
+    .price{font-weight:700}
+    .btn{background:var(--primary); color:#fff; border:none; padding:.45rem .7rem; border-radius:9px; cursor:pointer; font-weight:600;}
+    .cart{position:sticky; top:82px; align-self:start; background:var(--card);
+      padding:1rem; border-radius:12px; border:1px solid #eee;}
+    .cart-item{display:flex; gap:.6rem; align-items:center; padding:.5rem; border-radius:8px; background:#fbfbfb;}
+    .qty{display:flex; gap:.3rem; align-items:center}
+    .qty button{padding:.2rem .45rem; border-radius:6px; border:1px solid #ddd; background:#fff; cursor:pointer}
+    @media (max-width:950px){.container{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">AZ</div>
+      <div>
+        <div class="cafe-name">Azim Cafe</div>
+        <div class="tagline">Fresh coffee • Local flavours</div>
+      </div>
+    </div>
+    <button class="btn" id="openCartBtn">Cart (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <main class="container">
+    <!-- Menu -->
+    <section class="menu">
+      <div class="controls">
+        <input class="search" id="search" type="search" placeholder="Search menu...">
+        <select id="filter">
+          <option value="">All Categories</option>
+          <option>Hot Drinks</option>
+          <option>Cold Drinks</option>
+          <option>Snacks</option>
+          <option>Desserts</option>
+          <option>Specialties</option>
+          <option>Breakfast</option>
+        </select>
+      </div>
+
+      <div class="grid" id="menuGrid">
+        <!-- Hot Drinks -->
+        <article class="item" data-category="Hot Drinks" data-name="Classic Cappuccino" data-price="120">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600" alt="Cappuccino">
+          <div><div class="title">Classic Cappuccino</div><div class="desc">Espresso, milk, foam.</div>
+            <div class="row"><div class="price">₹120</div><button class="btn add">Add</button></div></div>
+        </article>
+        <article class="item" data-category="Hot Drinks" data-name="Masala Chai" data-price="60">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600" alt="Masala Chai">
+          <div><div class="title">Masala Chai</div><div class="desc">Spiced Indian tea.</div>
+            <div class="row"><div class="price">₹60</div><button class="btn add">Add</button></div></div>
+        </article>
+
+        <!-- Cold Drinks -->
+        <article class="item" data-category="Cold Drinks" data-name="Iced Latte" data-price="140">
+          <img src="https://images.unsplash.com/photo-1527169402691-a27c01d74baf?w=600" alt="Iced Latte">
+          <div><div class="title">Iced Latte</div><div class="desc">Chilled espresso with milk.</div>
+            <div class="row"><div class="price">₹140</div><button class="btn add">Add</button></div></div>
+        </article>
+        <article class="item" data-category="Cold Drinks" data-name="Cold Coffee" data-price="100">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600" alt="Cold Coffee">
+          <div><div class="title">Cold Coffee</div><div class="desc">Classic chilled coffee.</div>
+            <div class="row"><div class="price">₹100</div><button class="btn add">Add</button></div></div>
+        </article>
+
+        <!-- Snacks -->
+        <article class="item" data-category="Snacks" data-name="Veg Sandwich" data-price="90">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600" alt="Veg Sandwich">
+          <div><div class="title">Veg Sandwich</div><div class="desc">Toasted bread with veggies.</div>
+            <div class="row"><div class="price">₹90</div><button class="btn add">Add</button></div></div>
+        </article>
+        <article class="item" data-category="Snacks" data-name="French Fries" data-price="80">
+          <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=600" alt="French Fries">
+          <div><div class="title">French Fries</div><div class="desc">Crispy potato fries.</div>
+            <div class="row"><div class="price">₹80</div><button class="btn add">Add</button></div></div>
+        </article>
+
+        <!-- Desserts -->
+        <article class="item" data-category="Desserts" data-name="Chocolate Cake" data-price="150">
+          <img src="https://images.unsplash.com/photo-1605478031535-48e36f2a4446?w=600" alt="Chocolate Cake">
+          <div><div class="title">Chocolate Cake</div><div class="desc">Rich dark chocolate.</div>
+            <div class="row"><div class="price">₹150</div><button class="btn add">Add</button></div></div>
+        </article>
+        <article class="item" data-category="Desserts" data-name="Ice Cream Sundae" data-price="120">
+          <img src="https://images.unsplash.com/photo-1590080876732-3d0917db3b95?w=600" alt="Sundae">
+          <div><div class="title">Ice Cream Sundae</div><div class="desc">Vanilla, choco, nuts.</div>
+            <div class="row"><div class="price">₹120</div><button class="btn add">Add</button></div></div>
+        </article>
+
+        <!-- Specialties -->
+        <article class="item" data-category="Specialties" data-name="Azim Special Coffee" data-price="180">
+          <img src="https://images.unsplash.com/photo-1605478561163-fb1b26c4b7aa?w=600" alt="Special Coffee">
+          <div><div class="title">Azim Special Coffee</div><div class="desc">Signature blend.</div>
+            <div class="row"><div class="price">₹180</div><button class="btn add">Add</button></div></div>
+        </article>
+        <article class="item" data-category="Specialties" data-name="Green Detox Juice" data-price="130">
+          <img src="https://images.unsplash.com/photo-1617196035323-bdc60211472b?w=600" alt="Green Juice">
+          <div><div class="title">Green Detox Juice</div><div class="desc">Spinach, lemon, apple.</div>
+            <div class="row"><div class="price">₹130</div><button class="btn add">Add</button></div></div>
+        </article>
+
+        <!-- Breakfast -->
+        <article class="item" data-category="Breakfast" data-name="Pancakes" data-price="110">
+          <img src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=600" alt="Pancakes">
+          <div><div class="title">Pancakes</div><div class="desc">Soft and fluffy.</div>
+            <div class="row"><div class="price">₹110</div><button class="btn add">Add</button></div></div>
+        </article>
+        <article class="item" data-category="Breakfast" data-name="Omelette" data-price="90">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600" alt="Omelette">
+          <div><div class="title">Omelette</div><div class="desc">Eggs, onion, spices.</div>
+            <div class="row"><div class="price">₹90</div><button class="btn add">Add</button></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cart -->
+    <aside class="cart" id="cart">
+      <h3>Cart — Azim Cafe</h3>
+      <div id="cartList"></div>
+      <div id="emptyState">Cart is empty.</div>
+      <div id="totals" style="display:none">
+        <div>Total: <span id="totalAmount">₹0</span></div>
+      </div>
+      <button id="checkoutBtn" class="btn" style="margin-top:10px;display:none">Checkout</button>
+    </aside>
+  </main>
+
+  <script>
+    const menuGrid=document.getElementById('menuGrid');
+    const cartList=document.getElementById('cartList');
+    const cartCountEl=document.getElementById('cartCount');
+    const totalAmountEl=document.getElementById('totalAmount');
+    const emptyState=document.getElementById('emptyState');
+    const totals=document.getElementById('totals');
+    const checkoutBtn=document.getElementById('checkoutBtn');
+    const searchInput=document.getElementById('search');
+    const filter=document.getElementById('filter');
+    let cart={};
+
+    function updateCartUI(){
+      cartList.innerHTML='';
+      const items=Object.keys(cart);
+      cartCountEl.textContent=items.reduce((s,k)=>s+cart[k].qty,0);
+      if(!items.length){emptyState.style.display='block';totals.style.display='none';checkoutBtn.style.display='none';return;}
+      emptyState.style.display='none';totals.style.display='block';checkoutBtn.style.display='block';
+      let total=0;
+      items.forEach(name=>{
+        const it=cart[name]; total+=it.price*it.qty;
+        const div=document.createElement('div');div.className='cart-item';
+        div.innerHTML=`<img src="${it.img}" alt="${name}" style="width:50px;height:50px;border-radius:6px;object-fit:cover">
+          <div style="flex:1"><div>${name}</div><div>₹${it.price} x ${it.qty}</div></div>
+          <div class="qty"><button data-act="dec" data-name="${name}">-</button><span>${it.qty}</span><button data-act="inc" data-name="${name}">+</button></div>
+          <button data-act="remove" data-name="${name}" style="margin-left:5px;color:red">x</button>`;
+        cartList.appendChild(div);
+      });
+      totalAmountEl.textContent='₹'+total;
+    }
+
+    menuGrid.addEventListener('click',e=>{
+      if(e.target.classList.contains('add')){
+        const it=e.target.closest('.item');const name=it.dataset.name;const price=+it.dataset.price;const img=it.querySelector('img').src;
+        if(cart[name])cart[name].qty++; else cart[name]={price,qty:1,img};
+        updateCartUI();
+      }
+    });
+    cartList.addEventListener('click',e=>{
+      const act=e.target.dataset.act;const name=e.target.dataset.name;
+      if(!act)return;
+      if(act==='inc')cart[name].qty++;
+      if(act==='dec')cart[name].qty=Math.max(1,cart[name].qty-1);
+      if(act==='remove')delete cart[name];
+      updateCartUI();
+    });
+    checkoutBtn.addEventListener('click',()=>{alert('Demo checkout — add real payment later');cart={};updateCartUI();});
+    function applyFilters(){
+      const q=searchInput.value.toLowerCase();const f=filter.value;
+      document.querySelectorAll('.item').forEach(it=>{
+        const name=it.dataset.name.toLowerCase();const cat=it.dataset.category;
+        it.style.display=( (!q||name.includes(q)) && (!f||cat===f) )?'flex':'none';
+      });
+    }
+    searchInput.addEventListener('input',applyFilters);filter.addEventListener('change',applyFilters);
+    updateCartUI();
+  </script>
+</body>
+</html>
